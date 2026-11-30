@@ -1,0 +1,94 @@
+# Firmowe defaults — kopiowane do nowych projektów jako szablon.
+# Nie nadpisywane przez entrypoint, jeśli plik już istnieje w workspace.
+
+# ─── Sekrety i credentiale ────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+**/credentials
+**/credentials.*
+**/*secret*
+**/*.pem
+**/*.key
+**/id_rsa*
+**/id_ed25519*
+**/.aws/
+**/.ssh/
+**/.gnupg/
+**/.docker/config.json
+**/.kube/config
+
+# ─── VCS ──────────────────────────────────────────────────────────────────────
+.git/
+.gitlab/
+.github/
+
+# ─── Zależności ───────────────────────────────────────────────────────────────
+vendor/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pnp.*
+bower_components/
+
+# ─── Buildy i artefakty ───────────────────────────────────────────────────────
+dist/
+build/
+out/
+target/
+.next/
+.nuxt/
+.svelte-kit/
+.turbo/
+.cache/
+coverage/
+*.tsbuildinfo
+
+# ─── IDE / OS ─────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# ─── Logi i tymczasowe ────────────────────────────────────────────────────────
+*.log
+logs/
+tmp/
+.tmp/
+
+# ─── Duże pliki binarne ───────────────────────────────────────────────────────
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+*.iso
+*.dmg
+*.exe
+*.dll
+*.so
+*.dylib
+*.jar
+*.war
+*.class
+
+# ─── Media ────────────────────────────────────────────────────────────────────
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.mp3
+*.wav
+*.flac
+
+# ─── Bazy / dumpy ─────────────────────────────────────────────────────────────
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz

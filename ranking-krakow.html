@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Masters – Ranking Kraków</title>
+<meta name="description" content="Ranking drużyn Quiz Masters w Krakowie – klasyfikacja generalna sezonu 2026/27 i wyniki kolejek.">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/pages/ranking.css">
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/pages/ranking.js" defer></script>
+</head>
+<body>
+<div class="page">
+
+<!-- ═══ HEADER (shared – keep identical on every page, only aria-current changes) ═══ -->
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html">
+      <svg width="52" height="42" viewBox="24 23 75 61" aria-hidden="true"><g transform="translate(-11 -2)"><rect x="36" y="26" width="70" height="54" rx="20" fill="#ED7F34"/><rect x="93.5" y="70" width="12" height="12" rx="1.5" transform="rotate(45 99.5 76)" fill="#ED7F34"/><path d="M49 45 A6 6 0 0 1 55 39 H64.5 L71 49 L77.5 39 H87 A6 6 0 0 1 93 45 V61 A6 6 0 0 1 87 67 H55 A6 6 0 0 1 49 61 Z" fill="#044D4B"/></g></svg>
+      <span class="brand__word"><b>QUIZ</b><span>MASTERS</span></span>
+      <span class="visually-hidden">– strona główna</span>
+    </a>
+    <nav class="main-nav" aria-label="Menu główne">
+      <a href="zapisy.html">Zapisy</a>
+      <a href="miasta.html">Miasta</a>
+      <a href="ranking.html">Ranking</a>
+      <a href="o-nas.html#wspolpraca">Współpraca</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--tail btn--sm" href="zapisy.html">Zapisz drużynę</a>
+      <a class="icon-btn" href="#" aria-label="Koszyk (0)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+        <span class="icon-btn__badge" aria-hidden="true">0</span>
+      </a>
+      <a class="icon-btn" href="#" aria-label="Moje konto">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      </a>
+      <details class="m-menu">
+        <summary class="icon-btn" aria-label="Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </summary>
+        <div class="m-menu__panel">
+          <a href="zapisy.html">Zapisy</a>
+          <a href="miasta.html">Miasta</a>
+          <a href="ranking.html">Ranking</a>
+          <a href="o-nas.html#wspolpraca">Współpraca</a>
+          <div class="m-menu__extra">
+            <a class="icon-btn" href="#">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>Koszyk (0)
+            </a>
+            <a class="icon-btn" href="#">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Moje konto
+            </a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ═══ TYTUŁ ═══ -->
+<section class="rk-title rk-title--photo">
+  <!-- City background: same photo + crop as the Kraków tile on ranking.html (keep in sync) -->
+  <img class="rk-title__bg" src="assets/img/bar-friends.jpg" alt="" style="object-position: 50% 25%">
+  <div class="container rk-title__inner">
+    <span class="eyebrow">Ranking 2026/27</span>
+    <h1 class="display">Kraków</h1>
+    <p class="rk-title__info" data-view-info aria-live="polite">Klasyfikacja generalna · 12 drużyn</p>
+  </div>
+</section>
+
+<!-- ═══ RANKING ═══ -->
+<section class="rk-body">
+  <div class="container rk-body__inner rk-body__inner--table">
+
+    <div class="seg" role="tablist" aria-label="Widok rankingu">
+      <button type="button" class="seg__tab" role="tab" id="tab-gen" aria-controls="panel-gen" aria-selected="true">Ogólna</button>
+      <button type="button" class="seg__tab" role="tab" id="tab-rounds" aria-controls="panel-rounds" aria-selected="false" tabindex="-1">Kolejki</button>
+    </div>
+
+    <!-- Klasyfikacja generalna -->
+    <div class="rk-panel" id="panel-gen" role="tabpanel" aria-labelledby="tab-gen">
+        <div class="rk-card">
+        <div class="rk-box" id="table-gen" data-info="Klasyfikacja generalna · 12 drużyn" role="region" aria-label="Klasyfikacja generalna – Kraków, sezon 2026/27">
+          <table class="rk-table">
+            <caption class="visually-hidden">Klasyfikacja generalna – Kraków, sezon 2026/27</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="rk-pos">#</th>
+                <th scope="col">Drużyna</th>
+                <th scope="col" class="rk-num rk-col-quizy"><span class="rk-long">Quizy</span><span class="rk-short" aria-hidden="true">Q</span></th>
+                <th scope="col" class="rk-num rk-col-mast"><span class="rk-long">Masterki</span><span class="rk-short" aria-hidden="true">M</span></th>
+                <th scope="col" class="rk-num rk-col-avg"><span class="rk-long">Średnia</span><span class="rk-short" aria-hidden="true">ŚR</span></th>
+                <th scope="col" class="rk-num rk-col-pts"><span class="rk-long">Punkty</span><span class="rk-short" aria-hidden="true">PKT</span></th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr class="is-top">
+              <td class="rk-pos">1</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span><span class="team__text"><span class="team__name">Mądrale z trzeciego stolika</span><span class="team__badge">Lider miasta · awans do finału</span></span></span></th>
+              <td class="rk-num rk-stat">5</td>
+              <td class="rk-num"><span class="rk-masterki"><svg width="18" height="15" viewBox="24 23 75 61" aria-hidden="true"><g transform="translate(-11 -2)"><rect x="36" y="26" width="70" height="54" rx="20" fill="#ED7F34"/><rect x="93.5" y="70" width="12" height="12" rx="1.5" transform="rotate(45 99.5 76)" fill="#ED7F34"/></g></svg>30</span></td>
+              <td class="rk-num rk-stat">39.8</td>
+              <td class="rk-num rk-pts">42</td>
+            </tr>
+            <tr class="is-top">
+              <td class="rk-pos">2</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--cream" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 4.5h19L12 20.5z"/></svg></span><span class="team__text"><span class="team__name">Nocne Marki</span><span class="team__badge">Awans do finału</span></span></span></th>
+              <td class="rk-num rk-stat">5</td>
+              <td class="rk-num"><span class="rk-masterki"><svg width="18" height="15" viewBox="24 23 75 61" aria-hidden="true"><g transform="translate(-11 -2)"><rect x="36" y="26" width="70" height="54" rx="20" fill="#ED7F34"/><rect x="93.5" y="70" width="12" height="12" rx="1.5" transform="rotate(45 99.5 76)" fill="#ED7F34"/></g></svg>33</span></td>
+              <td class="rk-num rk-stat">39.0</td>
+              <td class="rk-num rk-pts">35</td>
+            </tr>
+            <tr class="is-top">
+              <td class="rk-pos">3</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--sea" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 21.1 6.75v10.5L12 22.5l-9.1-5.25V6.75z"/></svg></span><span class="team__text"><span class="team__name">Pytajniki</span><span class="team__badge">Awans do finału</span></span></span></th>
+              <td class="rk-num rk-stat">5</td>
+              <td class="rk-num"><span class="rk-masterki"><svg width="18" height="15" viewBox="24 23 75 61" aria-hidden="true"><g transform="translate(-11 -2)"><rect x="36" y="26" width="70" height="54" rx="20" fill="#ED7F34"/><rect x="93.5" y="70" width="12" height="12" rx="1.5" transform="rotate(45 99.5 76)" fill="#ED7F34"/></g></svg>41</span></td>
+              <td class="rk-num rk-stat">37.2</td>
+              <td class="rk-num rk-pts">28</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">4</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/></svg></span><span class="team__text"><span class="team__name">Zgadujzgadula</span></span></span></th>
+              <td class="rk-num rk-stat">5</td>
+              <td class="rk-num"><span class="rk-masterki"><svg width="18" height="15" viewBox="24 23 75 61" aria-hidden="true"><g transform="translate(-11 -2)"><rect x="36" y="26" width="70" height="54" rx="20" fill="#ED7F34"/><rect x="93.5" y="70" width="12" height="12" rx="1.5" transform="rotate(45 99.5 76)" fill="#ED7F34"/></g></svg>44</span></td>
+              <td class="rk-num rk-stat">36.4</td>
+              <td class="rk-num rk-pts">27</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">5</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--grey" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span><span class="team__text"><span class="team__name">Szare Komórki</span></span></span></th>
+              <td class="rk-num rk-stat">5</td>
+              <td class="rk-num"><span class="rk-masterki"><svg width="18" height="15" viewBox="24 23 75 61" aria-hidden="true"><g transform="translate(-11 -2)"><rect x="36" y="26" width="70" height="54" rx="20" fill="#ED7F34"/><rect x="93.5" y="70" width="12" height="12" rx="1.5" transform="rotate(45 99.5 76)" fill="#ED7F34"/></g></svg>51</span></td>
+              <td class="rk-num rk-stat">34.6</td>
+              <td class="rk-num rk-pts">20</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">6</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 4.5h19L12 20.5z"/></svg></span><span class="team__text"><span class="team__name">Encyklopedyści</span></span></span></th>
+              <td class="rk-num rk-stat">5</td>
+              <td class="rk-num"><span class="rk-masterki"><svg width="18" height="15" viewBox="24 23 75 61" aria-hidden="true"><g transform="translate(-11 -2)"><rect x="36" y="26" width="70" height="54" rx="20" fill="#ED7F34"/><rect x="93.5" y="70" width="12" height="12" rx="1.5" transform="rotate(45 99.5 76)" fill="#ED7F34"/></g></svg>33</span></td>
+              <td class="rk-num rk-stat">34.4</td>
+              <td class="rk-num rk-pts">16</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">7</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--cream" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/></svg></span><span class="team__text"><span class="team__name">Quizoholicy</span></span></span></th>
+              <td class="rk-num rk-stat">5</td>
+              <td class="rk-num"><span class="rk-masterki"><svg width="18" height="15" viewBox="24 23 75 61" aria-hidden="true"><g transform="translate(-11 -2)"><rect x="36" y="26" width="70" height="54" rx="20" fill="#ED7F34"/><rect x="93.5" y="70" width="12" height="12" rx="1.5" transform="rotate(45 99.5 76)" fill="#ED7F34"/></g></svg>45</span></td>
+              <td class="rk-num rk-stat">33.6</td>
+              <td class="rk-num rk-pts">14</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">8</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 21.1 6.75v10.5L12 22.5l-9.1-5.25V6.75z"/></svg></span><span class="team__text"><span class="team__name">Ostatnia Runda</span></span></span></th>
+              <td class="rk-num rk-stat">5</td>
+              <td class="rk-num"><span class="rk-masterki"><svg width="18" height="15" viewBox="24 23 75 61" aria-hidden="true"><g transform="translate(-11 -2)"><rect x="36" y="26" width="70" height="54" rx="20" fill="#ED7F34"/><rect x="93.5" y="70" width="12" height="12" rx="1.5" transform="rotate(45 99.5 76)" fill="#ED7F34"/></g></svg>37</span></td>
+              <td class="rk-num rk-stat">33.2</td>
+              <td class="rk-num rk-pts">13</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">9</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--sea" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 4.5h19L12 20.5z"/></svg></span><span class="team__text"><span class="team__name">Wiem, że nic nie wiem</span></span></span></th>
+              <td class="rk-num rk-stat">5</td>
+              <td class="rk-num"><span class="rk-masterki"><svg width="18" height="15" viewBox="24 23 75 61" aria-hidden="true"><g transform="translate(-11 -2)"><rect x="36" y="26" width="70" height="54" rx="20" fill="#ED7F34"/><rect x="93.5" y="70" width="12" height="12" rx="1.5" transform="rotate(45 99.5 76)" fill="#ED7F34"/></g></svg>29</span></td>
+              <td class="rk-num rk-stat">30.0</td>
+              <td class="rk-num rk-pts">8</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">10</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--cream" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span><span class="team__text"><span class="team__name">Sokratesy</span></span></span></th>
+              <td class="rk-num rk-stat">5</td>
+              <td class="rk-num"><span class="rk-masterki"><svg width="18" height="15" viewBox="24 23 75 61" aria-hidden="true"><g transform="translate(-11 -2)"><rect x="36" y="26" width="70" height="54" rx="20" fill="#ED7F34"/><rect x="93.5" y="70" width="12" height="12" rx="1.5" transform="rotate(45 99.5 76)" fill="#ED7F34"/></g></svg>39</span></td>
+              <td class="rk-num rk-stat">29.6</td>
+              <td class="rk-num rk-pts">7</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">11</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--grey" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 21.1 6.75v10.5L12 22.5l-9.1-5.25V6.75z"/></svg></span><span class="team__text"><span class="team__name">Drużyna Pierścienia</span></span></span></th>
+              <td class="rk-num rk-stat">5</td>
+              <td class="rk-num"><span class="rk-masterki"><svg width="18" height="15" viewBox="24 23 75 61" aria-hidden="true"><g transform="translate(-11 -2)"><rect x="36" y="26" width="70" height="54" rx="20" fill="#ED7F34"/><rect x="93.5" y="70" width="12" height="12" rx="1.5" transform="rotate(45 99.5 76)" fill="#ED7F34"/></g></svg>39</span></td>
+              <td class="rk-num rk-stat">26.4</td>
+              <td class="rk-num rk-pts">5</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">12</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--sea" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/></svg></span><span class="team__text"><span class="team__name">Brak Pomysłu</span></span></span></th>
+              <td class="rk-num rk-stat">4</td>
+              <td class="rk-num"><span class="rk-masterki"><svg width="18" height="15" viewBox="24 23 75 61" aria-hidden="true"><g transform="translate(-11 -2)"><rect x="36" y="26" width="70" height="54" rx="20" fill="#ED7F34"/><rect x="93.5" y="70" width="12" height="12" rx="1.5" transform="rotate(45 99.5 76)" fill="#ED7F34"/></g></svg>28</span></td>
+              <td class="rk-num rk-stat">29.5</td>
+              <td class="rk-num rk-pts">4</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="legend">
+          <h2 class="legend__title">Legenda</h2>
+          <span class="legend__item"><strong><span class="rk-long">Quizy</span><span class="rk-short" aria-hidden="true">Q</span></strong> – w ilu quizach sezonu grała drużyna</span>
+          <span class="legend__item"><strong><span class="rk-long">Masterki</span><span class="rk-short" aria-hidden="true">M</span></strong> – punkty do wymiany na nagrody, nie wpływają na klasyfikację</span>
+          <span class="legend__item"><strong><span class="rk-long">Średnia</span><span class="rk-short" aria-hidden="true">ŚR</span></strong> – średni wynik drużyny w quizie</span>
+          <span class="legend__item"><strong><span class="rk-long">Punkty</span><span class="rk-short" aria-hidden="true">PKT</span></strong> – suma punktów za miejsca ([10] za 1., [8] za 2., [6] za 3. …)</span>
+          <span class="legend__item"><span class="legend__swatch" aria-hidden="true"></span>Miejsca 1–3 – awans do finału sezonu</span>
+          <span class="legend__note">Nazwy drużyn i wyniki są przykładowe.</span>
+        </div>
+        </div>
+    </div>
+
+    <!-- Kolejki: wybór kolejki + tabela wybranej kolejki (pozostałe ukryte) -->
+    <div class="rk-panel" id="panel-rounds" role="tabpanel" aria-labelledby="tab-rounds" hidden>
+        <div class="rk-card">
+          <div class="round-chips" role="group" aria-label="Wybierz kolejkę">
+            <button type="button" class="chip" aria-pressed="false" aria-controls="round-1" data-round="1">Kolejka 1</button>
+            <button type="button" class="chip" aria-pressed="false" aria-controls="round-2" data-round="2">Kolejka 2</button>
+            <button type="button" class="chip" aria-pressed="false" aria-controls="round-3" data-round="3">Kolejka 3</button>
+            <button type="button" class="chip" aria-pressed="false" aria-controls="round-4" data-round="4">Kolejka 4</button>
+            <button type="button" class="chip" aria-pressed="true" aria-controls="round-5" data-round="5">Kolejka 5</button>
+          </div>
+        <div class="rk-box" id="round-1" data-info="Kolejka 1 · 3.11 · 12 drużyn" role="region" aria-label="Kolejka 1 (3.11) – wyniki" hidden>
+          <table class="rk-table">
+            <caption class="visually-hidden">Kolejka 1 (3.11) – wyniki</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="rk-pos">#</th>
+                <th scope="col">Drużyna</th>
+                <th scope="col" class="rk-num rk-col-pts"><span class="rk-long">Punkty</span><span class="rk-short" aria-hidden="true">PKT</span></th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr class="is-top">
+              <td class="rk-pos">1</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--cream" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 4.5h19L12 20.5z"/></svg></span><span class="team__text"><span class="team__name">Nocne Marki</span><span class="team__badge">Zwycięzca kolejki</span></span></span></th>
+              <td class="rk-num rk-pts">41</td>
+            </tr>
+            <tr class="is-top">
+              <td class="rk-pos">2</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--grey" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span><span class="team__text"><span class="team__name">Szare Komórki</span></span></span></th>
+              <td class="rk-num rk-pts">39</td>
+            </tr>
+            <tr class="is-top">
+              <td class="rk-pos">3</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span><span class="team__text"><span class="team__name">Mądrale z trzeciego stolika</span></span></span></th>
+              <td class="rk-num rk-pts">38</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">4</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--cream" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/></svg></span><span class="team__text"><span class="team__name">Quizoholicy</span></span></span></th>
+              <td class="rk-num rk-pts">35</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">5</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/></svg></span><span class="team__text"><span class="team__name">Zgadujzgadula</span></span></span></th>
+              <td class="rk-num rk-pts">34</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">6</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--sea" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 21.1 6.75v10.5L12 22.5l-9.1-5.25V6.75z"/></svg></span><span class="team__text"><span class="team__name">Pytajniki</span></span></span></th>
+              <td class="rk-num rk-pts">34</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">7</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 4.5h19L12 20.5z"/></svg></span><span class="team__text"><span class="team__name">Encyklopedyści</span></span></span></th>
+              <td class="rk-num rk-pts">34</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">8</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--cream" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span><span class="team__text"><span class="team__name">Sokratesy</span></span></span></th>
+              <td class="rk-num rk-pts">33</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">9</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--sea" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/></svg></span><span class="team__text"><span class="team__name">Brak Pomysłu</span></span></span></th>
+              <td class="rk-num rk-pts">33</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">10</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 21.1 6.75v10.5L12 22.5l-9.1-5.25V6.75z"/></svg></span><span class="team__text"><span class="team__name">Ostatnia Runda</span></span></span></th>
+              <td class="rk-num rk-pts">30</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">11</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--sea" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 4.5h19L12 20.5z"/></svg></span><span class="team__text"><span class="team__name">Wiem, że nic nie wiem</span></span></span></th>
+              <td class="rk-num rk-pts">27</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">12</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--grey" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 21.1 6.75v10.5L12 22.5l-9.1-5.25V6.75z"/></svg></span><span class="team__text"><span class="team__name">Drużyna Pierścienia</span></span></span></th>
+              <td class="rk-num rk-pts">23</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rk-box" id="round-2" data-info="Kolejka 2 · 10.11 · 12 drużyn" role="region" aria-label="Kolejka 2 (10.11) – wyniki" hidden>
+          <table class="rk-table">
+            <caption class="visually-hidden">Kolejka 2 (10.11) – wyniki</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="rk-pos">#</th>
+                <th scope="col">Drużyna</th>
+                <th scope="col" class="rk-num rk-col-pts"><span class="rk-long">Punkty</span><span class="rk-short" aria-hidden="true">PKT</span></th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr class="is-top">
+              <td class="rk-pos">1</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span><span class="team__text"><span class="team__name">Mądrale z trzeciego stolika</span><span class="team__badge">Zwycięzca kolejki</span></span></span></th>
+              <td class="rk-num rk-pts">41</td>
+            </tr>
+            <tr class="is-top">
+              <td class="rk-pos">2</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--cream" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 4.5h19L12 20.5z"/></svg></span><span class="team__text"><span class="team__name">Nocne Marki</span></span></span></th>
+              <td class="rk-num rk-pts">39</td>
+            </tr>
+            <tr class="is-top">
+              <td class="rk-pos">3</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--sea" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 21.1 6.75v10.5L12 22.5l-9.1-5.25V6.75z"/></svg></span><span class="team__text"><span class="team__name">Pytajniki</span></span></span></th>
+              <td class="rk-num rk-pts">39</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">4</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/></svg></span><span class="team__text"><span class="team__name">Zgadujzgadula</span></span></span></th>
+              <td class="rk-num rk-pts">33</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">5</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--grey" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span><span class="team__text"><span class="team__name">Szare Komórki</span></span></span></th>
+              <td class="rk-num rk-pts">33</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">6</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--cream" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/></svg></span><span class="team__text"><span class="team__name">Quizoholicy</span></span></span></th>
+              <td class="rk-num rk-pts">33</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">7</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 4.5h19L12 20.5z"/></svg></span><span class="team__text"><span class="team__name">Encyklopedyści</span></span></span></th>
+              <td class="rk-num rk-pts">31</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">8</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 21.1 6.75v10.5L12 22.5l-9.1-5.25V6.75z"/></svg></span><span class="team__text"><span class="team__name">Ostatnia Runda</span></span></span></th>
+              <td class="rk-num rk-pts">29</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">9</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--sea" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 4.5h19L12 20.5z"/></svg></span><span class="team__text"><span class="team__name">Wiem, że nic nie wiem</span></span></span></th>
+              <td class="rk-num rk-pts">28</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">10</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--grey" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 21.1 6.75v10.5L12 22.5l-9.1-5.25V6.75z"/></svg></span><span class="team__text"><span class="team__name">Drużyna Pierścienia</span></span></span></th>
+              <td class="rk-num rk-pts">28</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">11</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--cream" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span><span class="team__text"><span class="team__name">Sokratesy</span></span></span></th>
+              <td class="rk-num rk-pts">27</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">12</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--sea" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/></svg></span><span class="team__text"><span class="team__name">Brak Pomysłu</span></span></span></th>
+              <td class="rk-num rk-pts">27</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rk-box" id="round-3" data-info="Kolejka 3 · 17.11 · 11 drużyn" role="region" aria-label="Kolejka 3 (17.11) – wyniki" hidden>
+          <table class="rk-table">
+            <caption class="visually-hidden">Kolejka 3 (17.11) – wyniki</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="rk-pos">#</th>
+                <th scope="col">Drużyna</th>
+                <th scope="col" class="rk-num rk-col-pts"><span class="rk-long">Punkty</span><span class="rk-short" aria-hidden="true">PKT</span></th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr class="is-top">
+              <td class="rk-pos">1</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span><span class="team__text"><span class="team__name">Mądrale z trzeciego stolika</span><span class="team__badge">Zwycięzca kolejki</span></span></span></th>
+              <td class="rk-num rk-pts">40</td>
+            </tr>
+            <tr class="is-top">
+              <td class="rk-pos">2</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/></svg></span><span class="team__text"><span class="team__name">Zgadujzgadula</span></span></span></th>
+              <td class="rk-num rk-pts">38</td>
+            </tr>
+            <tr class="is-top">
+              <td class="rk-pos">3</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--sea" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 21.1 6.75v10.5L12 22.5l-9.1-5.25V6.75z"/></svg></span><span class="team__text"><span class="team__name">Pytajniki</span></span></span></th>
+              <td class="rk-num rk-pts">37</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">4</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 4.5h19L12 20.5z"/></svg></span><span class="team__text"><span class="team__name">Encyklopedyści</span></span></span></th>
+              <td class="rk-num rk-pts">37</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">5</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--cream" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 4.5h19L12 20.5z"/></svg></span><span class="team__text"><span class="team__name">Nocne Marki</span></span></span></th>
+              <td class="rk-num rk-pts">36</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">6</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--cream" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/></svg></span><span class="team__text"><span class="team__name">Quizoholicy</span></span></span></th>
+              <td class="rk-num rk-pts">36</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">7</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 21.1 6.75v10.5L12 22.5l-9.1-5.25V6.75z"/></svg></span><span class="team__text"><span class="team__name">Ostatnia Runda</span></span></span></th>
+              <td class="rk-num rk-pts">32</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">8</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--sea" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 4.5h19L12 20.5z"/></svg></span><span class="team__text"><span class="team__name">Wiem, że nic nie wiem</span></span></span></th>
+              <td class="rk-num rk-pts">32</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">9</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--grey" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span><span class="team__text"><span class="team__name">Szare Komórki</span></span></span></th>
+              <td class="rk-num rk-pts">31</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">10</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--grey" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 21.1 6.75v10.5L12 22.5l-9.1-5.25V6.75z"/></svg></span><span class="team__text"><span class="team__name">Drużyna Pierścienia</span></span></span></th>
+              <td class="rk-num rk-pts">31</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">11</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--cream" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span><span class="team__text"><span class="team__name">Sokratesy</span></span></span></th>
+              <td class="rk-num rk-pts">27</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rk-box" id="round-4" data-info="Kolejka 4 · 24.11 · 12 drużyn" role="region" aria-label="Kolejka 4 (24.11) – wyniki" hidden>
+          <table class="rk-table">
+            <caption class="visually-hidden">Kolejka 4 (24.11) – wyniki</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="rk-pos">#</th>
+                <th scope="col">Drużyna</th>
+                <th scope="col" class="rk-num rk-col-pts"><span class="rk-long">Punkty</span><span class="rk-short" aria-hidden="true">PKT</span></th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr class="is-top">
+              <td class="rk-pos">1</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span><span class="team__text"><span class="team__name">Mądrale z trzeciego stolika</span><span class="team__badge">Zwycięzca kolejki</span></span></span></th>
+              <td class="rk-num rk-pts">42</td>
+            </tr>
+            <tr class="is-top">
+              <td class="rk-pos">2</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--sea" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 21.1 6.75v10.5L12 22.5l-9.1-5.25V6.75z"/></svg></span><span class="team__text"><span class="team__name">Pytajniki</span></span></span></th>
+              <td class="rk-num rk-pts">38</td>
+            </tr>
+            <tr class="is-top">
+              <td class="rk-pos">3</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 4.5h19L12 20.5z"/></svg></span><span class="team__text"><span class="team__name">Encyklopedyści</span></span></span></th>
+              <td class="rk-num rk-pts">38</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">4</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--grey" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span><span class="team__text"><span class="team__name">Szare Komórki</span></span></span></th>
+              <td class="rk-num rk-pts">37</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">5</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 21.1 6.75v10.5L12 22.5l-9.1-5.25V6.75z"/></svg></span><span class="team__text"><span class="team__name">Ostatnia Runda</span></span></span></th>
+              <td class="rk-num rk-pts">37</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">6</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--cream" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 4.5h19L12 20.5z"/></svg></span><span class="team__text"><span class="team__name">Nocne Marki</span></span></span></th>
+              <td class="rk-num rk-pts">36</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">7</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--cream" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/></svg></span><span class="team__text"><span class="team__name">Quizoholicy</span></span></span></th>
+              <td class="rk-num rk-pts">36</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">8</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/></svg></span><span class="team__text"><span class="team__name">Zgadujzgadula</span></span></span></th>
+              <td class="rk-num rk-pts">35</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">9</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--sea" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 4.5h19L12 20.5z"/></svg></span><span class="team__text"><span class="team__name">Wiem, że nic nie wiem</span></span></span></th>
+              <td class="rk-num rk-pts">29</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">10</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--cream" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span><span class="team__text"><span class="team__name">Sokratesy</span></span></span></th>
+              <td class="rk-num rk-pts">28</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">11</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--sea" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/></svg></span><span class="team__text"><span class="team__name">Brak Pomysłu</span></span></span></th>
+              <td class="rk-num rk-pts">27</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">12</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--grey" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 21.1 6.75v10.5L12 22.5l-9.1-5.25V6.75z"/></svg></span><span class="team__text"><span class="team__name">Drużyna Pierścienia</span></span></span></th>
+              <td class="rk-num rk-pts">27</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rk-box" id="round-5" data-info="Kolejka 5 · 1.12 · 12 drużyn" role="region" aria-label="Kolejka 5 (1.12) – wyniki">
+          <table class="rk-table">
+            <caption class="visually-hidden">Kolejka 5 (1.12) – wyniki</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="rk-pos">#</th>
+                <th scope="col">Drużyna</th>
+                <th scope="col" class="rk-num rk-col-pts"><span class="rk-long">Punkty</span><span class="rk-short" aria-hidden="true">PKT</span></th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr class="is-top">
+              <td class="rk-pos">1</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--cream" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 4.5h19L12 20.5z"/></svg></span><span class="team__text"><span class="team__name">Nocne Marki</span><span class="team__badge">Zwycięzca kolejki</span></span></span></th>
+              <td class="rk-num rk-pts">43</td>
+            </tr>
+            <tr class="is-top">
+              <td class="rk-pos">2</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/></svg></span><span class="team__text"><span class="team__name">Zgadujzgadula</span></span></span></th>
+              <td class="rk-num rk-pts">42</td>
+            </tr>
+            <tr class="is-top">
+              <td class="rk-pos">3</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span><span class="team__text"><span class="team__name">Mądrale z trzeciego stolika</span></span></span></th>
+              <td class="rk-num rk-pts">38</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">4</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--sea" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 21.1 6.75v10.5L12 22.5l-9.1-5.25V6.75z"/></svg></span><span class="team__text"><span class="team__name">Pytajniki</span></span></span></th>
+              <td class="rk-num rk-pts">38</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">5</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 21.1 6.75v10.5L12 22.5l-9.1-5.25V6.75z"/></svg></span><span class="team__text"><span class="team__name">Ostatnia Runda</span></span></span></th>
+              <td class="rk-num rk-pts">38</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">6</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--sea" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 4.5h19L12 20.5z"/></svg></span><span class="team__text"><span class="team__name">Wiem, że nic nie wiem</span></span></span></th>
+              <td class="rk-num rk-pts">34</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">7</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--grey" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span><span class="team__text"><span class="team__name">Szare Komórki</span></span></span></th>
+              <td class="rk-num rk-pts">33</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">8</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--cream" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span><span class="team__text"><span class="team__name">Sokratesy</span></span></span></th>
+              <td class="rk-num rk-pts">33</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">9</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--orange" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 4.5h19L12 20.5z"/></svg></span><span class="team__text"><span class="team__name">Encyklopedyści</span></span></span></th>
+              <td class="rk-num rk-pts">32</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">10</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--sea" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/></svg></span><span class="team__text"><span class="team__name">Brak Pomysłu</span></span></span></th>
+              <td class="rk-num rk-pts">31</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">11</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--cream" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/></svg></span><span class="team__text"><span class="team__name">Quizoholicy</span></span></span></th>
+              <td class="rk-num rk-pts">28</td>
+            </tr>
+            <tr>
+              <td class="rk-pos">12</td>
+              <th scope="row" class="rk-team"><span class="team"><span class="team__logo team-mark team-mark--grey" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 21.1 6.75v10.5L12 22.5l-9.1-5.25V6.75z"/></svg></span><span class="team__text"><span class="team__name">Drużyna Pierścienia</span></span></span></th>
+              <td class="rk-num rk-pts">23</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="legend">
+          <h2 class="legend__title">Legenda</h2>
+          <span class="legend__item"><strong><span class="rk-long">Punkty</span><span class="rk-short" aria-hidden="true">PKT</span></strong> – suma punktów zdobytych w quizie</span>
+          <span class="legend__item"><span class="legend__swatch" aria-hidden="true"></span>Miejsca 1–3 w kolejce</span>
+          <span class="legend__note">Nazwy drużyn i wyniki są przykładowe.</span>
+        </div>
+        </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer"><div class="container site-footer__slim"><span>© 2026 Quiz Masters · quizmasters.pl</span><nav aria-label="Stopka"><a href="#">Regulamin</a><a href="#">Polityka prywatności</a><a href="#">Kontakt</a></nav></div></footer>
+
+</div>
+</body>
+</html>

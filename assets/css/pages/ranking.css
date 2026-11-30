@@ -1,0 +1,532 @@
+/*
+ * Ranking – styles shared by ranking.html (city picker) and
+ * ranking-krakow.html (city table). Builds on main.css.
+ */
+
+/* ── Title band ─────────────────────────────────────────────────────────── */
+.rk-title {
+  position: relative;
+  z-index: 2;            /* keeps the season dropdown above the section below */
+  background: var(--c-teal);
+}
+.rk-title__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding-top: 56px;
+  padding-bottom: 48px;
+}
+.rk-title__lead { margin-top: 4px; max-width: 560px; }
+/* Current view under the city name: "Klasyfikacja generalna · 12 drużyn" /
+   "Kolejka 5 · 1.12 · 12 drużyn" – updated by ranking.js */
+.rk-title__info {
+  font-family: var(--f-display);
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  font-size: clamp(13px, 1.4vw, 16px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-cream-2);
+}
+
+/* City ranking: the city's tile photo behind the title, with the same wash as
+   .city-tile__band so the two read as one item */
+.rk-title--photo { overflow: hidden; isolation: isolate; }
+.rk-title__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rk-title--photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(0, 48, 47, 0.72);
+}
+
+.rk-body { background: var(--c-ink); }
+.rk-body__inner { padding-top: 48px; padding-bottom: 96px; }
+.rk-body__inner--table {
+  display: flex;
+  flex-direction: column;
+  gap: 0;                  /* switch and table form one block */
+  padding-top: 0;          /* view switch sits directly under the city photo */
+  padding-bottom: 80px;
+}
+
+/* ── Season picker (button + listbox, behaviour in ranking.js) ─────────── */
+.season { position: relative; }
+.season__btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--f-display);
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--c-cream);
+}
+.season__caret { transition: transform 0.15s; }
+.season__btn[aria-expanded="true"] .season__caret { transform: rotate(180deg); }
+
+.season__list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  min-width: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--c-ink);
+  border: 1px solid rgba(255, 233, 211, 0.18);
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+.season__list[hidden] { display: none; }
+.season__opt {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--f-display);
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  color: var(--c-cream);
+}
+/* Hover tint is not in the design; added so pointer users get feedback. */
+.season__opt:hover { background: rgba(255, 233, 211, 0.08); }
+.season__opt[aria-selected="true"] { background: var(--c-orange); color: var(--c-ink); }
+.season__opt:focus-visible { outline-offset: -3px; }
+
+/* ── City tiles (ranking.html) ──────────────────────────────────────────── */
+.city-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.city-grid > li { display: flex; }   /* tiles stretch to equal row height */
+
+.city-tile {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px 0;
+  background: var(--c-teal);
+  border: 2px solid transparent;
+  border-radius: 24px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--c-cream);
+  transition: transform 0.15s, border-color 0.15s;
+}
+.city-tile:hover {
+  color: var(--c-cream);
+  transform: translateY(-2px);
+  border-color: var(--c-orange);
+}
+
+/* Photo strip with a dark wash behind the city name */
+.city-tile__band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 84px;
+  padding: 0 26px;
+  overflow: hidden;
+}
+.city-tile__band img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.city-tile__band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 48, 47, 0.72);
+}
+.city-tile__name {
+  position: relative;
+  z-index: 1;            /* above the ::after wash */
+  font-family: var(--f-display);
+  font-stretch: var(--stretch-display);
+  font-weight: 900;
+  font-size: 28px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--c-cream);
+}
+
+.city-tile__row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 22px 0 26px;
+}
+.city-tile__leader {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--c-muted);
+}
+.city-tile__label {
+  font-family: var(--f-display);
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--c-label);
+}
+.city-tile__leader strong { color: var(--c-white); font-weight: 600; font-size: 16px; }
+
+/* Looks like a button, but it is only a visual cue – the whole tile is the link */
+.city-tile__btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 22px;
+  background: var(--c-white);
+  color: var(--c-ink);
+  font-family: var(--f-display);
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.city-tile:hover .city-tile__btn { background: var(--c-orange); }
+
+@media (max-width: 760px) {
+  .city-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .city-tile__name { font-size: 19px; }
+  .city-tile__band,
+  .city-tile__row { padding-left: 16px; padding-right: 16px; }
+  .city-tile__row { flex-direction: column; align-items: stretch; }
+  .city-tile__btn { justify-content: center; }
+}
+
+/* ── View switch (tabs) ─────────────────────────────────────────────────── */
+/* View switch (Ogólna / Kolejki): full container width, square corners,
+   attached to the bottom edge of the title photo */
+.seg {
+  display: flex;
+  width: 100%;
+  background: var(--c-teal);
+  border-bottom: 1px dashed rgba(255, 233, 211, 0.2);   /* same dashed divider as in the table */
+}
+.seg__tab {
+  flex: 1 1 0;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--c-cream);
+  cursor: pointer;
+  font-family: var(--f-display);
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.seg__tab + .seg__tab { border-left: 1px solid var(--c-line); }
+.seg__tab:hover { color: var(--c-orange-hi); }
+.seg__tab[aria-selected="true"] { background: var(--c-orange); color: var(--c-ink); }
+.seg__tab:focus-visible { outline-offset: -3px; }
+
+.rk-panel { display: flex; flex-direction: column; }
+.rk-panel[hidden],
+.rk-box[hidden] { display: none; }
+
+/* ── Round pills ────────────────────────────────────────────────────────── */
+/* One row of small pills; scrolls sideways on phones instead of wrapping */
+.round-chips {
+  display: flex;
+  gap: clamp(5px, 0.7cqi, 8px);
+  overflow-x: auto;
+  /* first row of the rounds card, above the round info */
+  padding: clamp(7px, 1.07cqi, 12px) clamp(10px, 2.5cqi, 28px);
+  border-bottom: 1px solid var(--c-line);
+  background: rgba(0, 48, 47, 0.45);
+  scrollbar-width: none;
+}
+.round-chips::-webkit-scrollbar { display: none; }
+/* Small pills – sizes as in Piłkarski Quiz: 9px / 5×10px on phones,
+   13px / 10×20px on desktop, scaled in between */
+.chip {
+  position: relative;
+  flex-shrink: 0;
+  padding: clamp(5px, 0.9cqi, 10px) clamp(10px, 1.8cqi, 20px);
+  border: 1.5px solid rgba(255, 233, 211, 0.25);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--c-cream);
+  cursor: pointer;
+  font-family: var(--f-display);
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  font-size: clamp(9px, 1.16cqi, 13px);
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.chip::before { content: ""; position: absolute; inset: -5px -3px; } /* bigger tap area than the pill */
+.chip:hover { border-color: var(--c-orange); }
+.chip[aria-pressed="true"] {
+  background: var(--c-orange);
+  border-color: var(--c-orange);
+  color: var(--c-ink);
+}
+
+/* ── Ranking table ──────────────────────────────────────────────────────── */
+/*
+ * The table must always fit its box – no horizontal scroll, no hidden columns
+ * (same principle as Piłkarski Quiz). Everything scales with the box width via
+ * container query units: 1cqi = 1% of the .rk-card width. Values are tuned so
+ * the desktop card (~1120px) matches the design 1:1; each clamp() has a floor
+ * that keeps text readable on a 320px phone. Below 760px headers and the legend
+ * switch to short labels (Q, M, ŚR, KL., PKT).
+ *
+ * Structure (as in Piłkarski Quiz): .rk-card holds the table box(es) and the
+ * legend attached right under the rows; annotations sit under the team name.
+ */
+.rk-card {
+  container-type: inline-size;
+  overflow: hidden;
+  background: var(--c-teal);   /* full container width, square – continues the switch above */
+}
+.rk-table {
+  width: 100%;
+  /* fixed layout: number columns get the widths below, the team column takes
+     the rest – so a long name wraps instead of widening the table */
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums; /* points, positions and dates line up in columns */
+  text-align: left;
+}
+.rk-table thead tr {
+  font-family: var(--f-display);
+  font-stretch: var(--stretch-display);
+  font-size: clamp(8px, 0.9cqi, 10px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-label);
+  font-weight: 800;
+}
+/* th is bold (700) by default in browsers – take the 800 from the row instead */
+.rk-table thead th { padding: clamp(10px, 1.6cqi, 18px) clamp(4px, 1.07cqi, 12px); font-weight: inherit; white-space: nowrap; }
+.rk-table td,
+.rk-table tbody th { padding: clamp(8px, 1.07cqi, 12px) clamp(4px, 1.07cqi, 12px); }
+/* # column: widths are border-box (global box-sizing), so padding + room for "12" + padding */
+.rk-table thead th:first-child {
+  padding-left: clamp(4px, 0.7cqi, 8px);
+  width: calc(clamp(4px, 0.7cqi, 8px) * 2 + clamp(20px, 3.2cqi, 36px));
+}
+/* place number centred in its cell (equal padding left and right) */
+.rk-table .rk-pos { padding-right: clamp(4px, 0.7cqi, 8px); text-align: center; }
+.rk-table tbody .rk-team,
+.rk-table thead th:nth-child(2) { padding-left: clamp(4px, 0.7cqi, 8px); }
+.rk-table thead th:last-child,
+.rk-table tbody td:last-child  { padding-right: clamp(10px, 2.5cqi, 28px); }
+.rk-table .rk-num { text-align: center; }   /* header and values share one axis */
+/* Light dashed column dividers: # | logo + name | each following column */
+.rk-table th + th,
+.rk-table th + td,
+.rk-table td + th,
+.rk-table td + td { border-left: 1px dashed rgba(255, 233, 211, 0.14); }
+/* Column widths (border-box, padding included), scaled with the table; the team column is auto */
+.rk-table .rk-col-quizy { width: clamp(26px, 6.25cqi, 70px); }
+.rk-table .rk-col-mast  { width: clamp(40px, 8cqi, 90px); }   /* icon + number */
+.rk-table .rk-col-avg   { width: clamp(34px, 7.1cqi, 80px); }
+.rk-table .rk-col-pts   { width: clamp(36px, 8cqi, 90px); }
+/* numbers never wrap ("39.8", "+10") */
+.rk-table td.rk-num { white-space: nowrap; }
+
+/* Full header labels; short ones (Q, M, ŚR, PKT) only on narrow cards */
+.rk-short { display: none; }
+
+.rk-table tbody tr {
+  border-top: 1px solid rgba(255, 233, 211, 0.08);
+  transition: background 0.15s;
+}
+.rk-table tbody tr:hover { background: rgba(255, 233, 211, 0.05); }
+/* Places 1–3: highlighted (the design keeps this tint on hover too) */
+.rk-table tbody tr.is-top { background: rgba(237, 127, 52, 0.12); }
+
+.rk-table tbody .rk-pos {
+  padding-left: clamp(4px, 0.7cqi, 8px);   /* same as padding-right: number centred */
+  font-family: var(--f-display);
+  font-stretch: var(--stretch-condensed);
+  font-weight: 900;
+  font-size: clamp(14px, 2.14cqi, 24px);
+  color: var(--c-cream);
+}
+.rk-table tbody .is-top .rk-pos { color: var(--c-orange); }
+
+.rk-table tbody .rk-team { font-weight: inherit; width: 100%; }   /* row header, not bold by default; takes the spare width */
+
+.team { display: flex; align-items: center; gap: clamp(6px, 1.25cqi, 14px); min-width: 0; }
+/* Team logo: shape placeholder (.team-mark in main.css), no circle */
+.team__logo {
+  width: clamp(22px, 3.6cqi, 40px);
+  height: clamp(22px, 3.6cqi, 40px);
+}
+
+.team__text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+/* Table cell → body font per spec (only # and Punkty are display) */
+.team__name {
+  font-family: var(--f-body);
+  font-stretch: 100%;
+  font-weight: 600;
+  font-size: clamp(11px, 1.52cqi, 17px);
+  line-height: 1.25;
+  text-transform: uppercase;
+  /*
+   * Long names wrap normally between words, on as many lines as needed.
+   * A single word too long for the cell is hyphenated (Polish rules, lang="pl");
+   * break-word is only the last-resort fallback where the browser has no
+   * hyphenation dictionary, so the table can never get wider than its box.
+   */
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+.team__badge {
+  font-size: clamp(8px, 0.98cqi, 11px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-orange-hi);
+}
+
+.rk-table .rk-stat { font-size: clamp(10px, 1.34cqi, 15px); color: var(--c-muted); }
+.rk-masterki {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-weight: 600;
+  font-size: clamp(10px, 1.34cqi, 15px);
+}
+.rk-masterki svg { width: 1.2em; height: auto; }
+.rk-table .rk-pts {
+  font-family: var(--f-display);
+  font-stretch: var(--stretch-condensed);
+  font-weight: 900;
+  font-size: clamp(15px, 2.5cqi, 28px);
+  color: var(--c-cream);
+}
+.rk-table .is-top .rk-pts { color: var(--c-orange-hi); }
+
+@container (max-width: 760px) {
+  .rk-long {            /* still read by screen readers */
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .rk-short { display: inline; }
+  .team__badge { letter-spacing: 0.04em; }
+}
+@container (max-width: 340px) {
+  /* tightest phones: give the team name every spare pixel */
+  .rk-masterki svg { display: none; }           /* the number stays */
+  .rk-table .rk-col-mast { width: 22px; }
+  .rk-table td,
+  .rk-table tbody th,
+  .rk-table thead th { padding-left: 3px; padding-right: 3px; }
+  .rk-table thead th:first-child,
+  .rk-table tbody .rk-pos { padding-left: 4px; }
+  .rk-table thead th:first-child { padding-left: 4px; width: calc(4px + 20px + 4px); }
+  .rk-table thead th:last-child,
+  .rk-table tbody td:last-child { padding-right: 8px; }
+  .team { gap: 5px; }
+  .team__logo { width: 18px; height: 18px; }
+  .team__name { font-size: 10.5px; }
+  .rk-table .rk-stat,
+  .rk-masterki { font-size: 9px; }
+  .rk-table .rk-pos { font-size: 13px; }
+  .rk-table .rk-pts { font-size: 14px; }
+}
+@container (max-width: 300px) {
+  /* 320px phones: logos go, names keep whole words */
+  .team__logo { display: none; }
+}
+
+/* ── Legend ─────────────────────────────────────────────────────────────── */
+/* Legend: part of the table card, right under the rows (as in Piłkarski Quiz) */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(6px, 1.07cqi, 12px) clamp(14px, 2.5cqi, 28px);
+  padding: clamp(12px, 1.6cqi, 18px) clamp(10px, 2.5cqi, 28px) clamp(14px, 1.8cqi, 20px);
+  border-top: 1px solid var(--c-line);
+  background: rgba(0, 48, 47, 0.45);
+  font-size: clamp(11px, 1.25cqi, 14px);
+  color: var(--c-muted);
+}
+.legend__title {
+  width: 100%;
+  font-family: var(--f-display);
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--c-cream);
+}
+.legend__item { display: inline-flex; align-items: center; gap: 8px; }
+.legend__item { text-align: left; }
+.legend__item strong { color: var(--c-cream); font-weight: 700; }
+.legend__swatch {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: rgba(237, 127, 52, 0.35);
+}
+.legend__note { width: 100%; font-size: 12px; color: var(--c-label); }
+
+/* ── Phones: centred layout (the table scales itself, see above) ────────── */
+@media (max-width: 640px) {
+  .rk-body__inner--table { padding-left: 0; padding-right: 0; }   /* table block edge to edge */
+  .rk-title,
+  .rk-body { text-align: center; }
+  .rk-title__inner { align-items: center; }
+  .legend { text-align: left; }   /* reads like the table, not centred */
+
+  .city-tile__band { justify-content: center; }
+  .city-tile__leader { align-items: center; }
+
+}

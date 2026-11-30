@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Masters – Zapisy</title>
+<meta name="description" content="Wybierz miasto i termin quizu, a potem zapisz swoją drużynę.">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/pages/zapisy.css">
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/pages/zapisy.js" defer></script>
+</head>
+<body>
+<div class="page">
+
+<!-- ═══ HEADER (shared – keep identical on every page, only aria-current changes) ═══ -->
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html">
+      <svg width="52" height="42" viewBox="24 23 75 61" aria-hidden="true"><g transform="translate(-11 -2)"><rect x="36" y="26" width="70" height="54" rx="20" fill="#ED7F34"/><rect x="93.5" y="70" width="12" height="12" rx="1.5" transform="rotate(45 99.5 76)" fill="#ED7F34"/><path d="M49 45 A6 6 0 0 1 55 39 H64.5 L71 49 L77.5 39 H87 A6 6 0 0 1 93 45 V61 A6 6 0 0 1 87 67 H55 A6 6 0 0 1 49 61 Z" fill="#044D4B"/></g></svg>
+      <span class="brand__word"><b>QUIZ</b><span>MASTERS</span></span>
+      <span class="visually-hidden">– strona główna</span>
+    </a>
+    <nav class="main-nav" aria-label="Menu główne">
+      <a href="zapisy.html">Zapisy</a>
+      <a href="miasta.html">Miasta</a>
+      <a href="ranking.html">Ranking</a>
+      <a href="o-nas.html#wspolpraca">Współpraca</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--tail btn--sm" href="zapisy.html">Zapisz drużynę</a>
+      <a class="icon-btn" href="#" aria-label="Koszyk (0)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+        <span class="icon-btn__badge" aria-hidden="true">0</span>
+      </a>
+      <a class="icon-btn" href="#" aria-label="Moje konto">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      </a>
+      <details class="m-menu">
+        <summary class="icon-btn" aria-label="Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </summary>
+        <div class="m-menu__panel">
+          <a href="zapisy.html">Zapisy</a>
+          <a href="miasta.html">Miasta</a>
+          <a href="ranking.html">Ranking</a>
+          <a href="o-nas.html#wspolpraca">Współpraca</a>
+          <div class="m-menu__extra">
+            <a class="icon-btn" href="#">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>Koszyk (0)
+            </a>
+            <a class="icon-btn" href="#">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Moje konto
+            </a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ═══ TITLE BAND ═══ -->
+<section class="zap-hero">
+  <div class="zap-hero__photo" aria-hidden="true">
+    <img class="plx" src="assets/img/quiz-pub-hero.jpg" alt="" style="object-position: 50% 35%">
+    <span class="zap-hero__shade"></span>
+    <svg class="zap-hero__bulge" viewBox="0 0 120 600" preserveAspectRatio="none"><path d="M0 0 H24 C 118 170, 118 430, 24 600 H0 Z" fill="#044D4B"/></svg>
+  </div>
+  <div class="container zap-hero__inner">
+    <h1 class="zap-hero__title">Zagrajmy!</h1>
+  </div>
+</section>
+
+<!-- ═══ FILTERS ═══
+     Accordion as in Piłkarski Quiz: three full-width boxes (Miasto / Miesiąc / Rodzaj),
+     each a disclosure button (aria-expanded) with its option panel right below it,
+     one open at a time. Initial state: "Miasto" open, nothing chosen. -->
+<section class="zap-section filters" aria-label="Filtry terminów">
+  <div class="container filters__inner">
+    <div class="filters__head">
+      <span class="filters__title">Filtry</span>
+      <button type="button" class="filters__clear" data-action="clear">Wyczyść filtry</button>
+    </div>
+    <div class="filters__list">
+      <button type="button" class="ftab" data-tab="city" aria-expanded="true" aria-controls="panel-city">
+        <span class="ftab__label">Miasto</span>
+        <span class="ftab__value" hidden></span>
+        <svg class="ftab__caret" width="10" height="8" viewBox="0 0 12 10" aria-hidden="true"><path d="M0 0h12L6 10z" fill="#ED7F34"/></svg>
+      </button>
+      <div class="filters__panel" id="panel-city" data-panel="city" role="group" aria-label="Miasto">
+        <button type="button" class="fopt" data-value="Bielsko-Biała" aria-pressed="false">Bielsko-Biała<span class="fopt__x" aria-hidden="true">×</span></button>
+        <button type="button" class="fopt" data-value="Gdańsk" aria-pressed="false">Gdańsk<span class="fopt__x" aria-hidden="true">×</span></button>
+        <button type="button" class="fopt" data-value="Katowice" aria-pressed="false">Katowice<span class="fopt__x" aria-hidden="true">×</span></button>
+        <button type="button" class="fopt" data-value="Kraków" aria-pressed="false">Kraków<span class="fopt__x" aria-hidden="true">×</span></button>
+        <button type="button" class="fopt" data-value="Lublin" aria-pressed="false">Lublin<span class="fopt__x" aria-hidden="true">×</span></button>
+        <button type="button" class="fopt" data-value="Poznań" aria-pressed="false">Poznań<span class="fopt__x" aria-hidden="true">×</span></button>
+        <button type="button" class="fopt" data-value="Szczecin" aria-pressed="false">Szczecin<span class="fopt__x" aria-hidden="true">×</span></button>
+        <button type="button" class="fopt" data-value="Warszawa" aria-pressed="false">Warszawa<span class="fopt__x" aria-hidden="true">×</span></button>
+      </div>
+      <button type="button" class="ftab" data-tab="month" aria-expanded="false" aria-controls="panel-month">
+        <span class="ftab__label">Miesiąc</span>
+        <span class="ftab__value" hidden></span>
+        <svg class="ftab__caret" width="10" height="8" viewBox="0 0 12 10" aria-hidden="true"><path d="M0 0h12L6 10z" fill="#ED7F34"/></svg>
+      </button>
+      <div class="filters__panel" id="panel-month" data-panel="month" role="group" aria-label="Miesiąc" hidden>
+        <button type="button" class="fopt" data-value="Grudzień 2026" aria-pressed="false">Grudzień 2026<span class="fopt__x" aria-hidden="true">×</span></button>
+        <button type="button" class="fopt" data-value="Styczeń 2027" aria-pressed="false">Styczeń 2027<span class="fopt__x" aria-hidden="true">×</span></button>
+      </div>
+      <button type="button" class="ftab" data-tab="kind" aria-expanded="false" aria-controls="panel-kind">
+        <span class="ftab__label">Rodzaj</span>
+        <span class="ftab__value" hidden></span>
+        <svg class="ftab__caret" width="10" height="8" viewBox="0 0 12 10" aria-hidden="true"><path d="M0 0h12L6 10z" fill="#ED7F34"/></svg>
+      </button>
+      <div class="filters__panel" id="panel-kind" data-panel="kind" role="group" aria-label="Rodzaj" hidden>
+        <button type="button" class="fopt" data-value="Standardowy" aria-pressed="false">Standardowy<span class="fopt__x" aria-hidden="true">×</span></button>
+        <button type="button" class="fopt" data-value="Coś nowego" aria-pressed="false">Coś nowego<span class="fopt__x" aria-hidden="true">×</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DATES ═══ -->
+<section class="zap-section zap-section--light" aria-label="Terminy">
+  <div class="container zap-cal-wrap">
+    <ol class="steps" aria-label="Kroki zapisu">
+      <li class="steps__item" aria-current="step"><span class="steps__dot">1</span>Wybierz termin</li>
+      <li aria-hidden="true">→</li>
+      <li class="steps__item"><span class="steps__dot">2</span>Dane drużyny</li>
+      <li aria-hidden="true">→</li>
+      <li class="steps__item"><span class="steps__dot">3</span>Gotowe</li>
+    </ol>
+
+    <p class="zap-nocity" data-el="no-city">
+      <svg width="22" height="18" viewBox="0 0 12 10" aria-hidden="true"><path d="M0 0h12L6 10z" fill="#ED7F34"/></svg>
+      Najpierw wybierz miasto
+    </p>
+
+    <div class="cal-card" data-el="calendar" hidden>
+      <div class="cal-card__head">
+        <h2 class="cal-card__title" data-el="month-label" aria-live="polite">Grudzień 2026</h2>
+        <div class="cal-card__nav">
+          <button type="button" data-action="prev" aria-label="Poprzedni miesiąc">‹</button>
+          <button type="button" data-action="next" aria-label="Następny miesiąc">›</button>
+        </div>
+      </div>
+      <p class="cal-card__empty" data-el="no-events" hidden>Brak quizów w tym miesiącu – sprawdź następny.</p>
+
+      <div class="qm-cards cal-card__list">
+        <!-- Standard quiz: only in cities with a weekly venue (see STD_CITIES in zapisy.js) -->
+        <article class="qm-card" data-event="Standardowy">
+          <div class="qm-card__rings" aria-hidden="true"><span class="qm-ring qm-ring--1"></span><span class="qm-ring qm-ring--2"></span><span class="qm-ring qm-ring--3"></span></div>
+          <div class="qm-card__body">
+            <h3 class="qm-card__title">Quiz wiedzy ogólnej</h3>
+            <span class="qm-card__sep" aria-hidden="true"></span>
+            <span class="qm-card__month">Grudzień</span>
+            <span class="qm-card__day">1</span>
+            <span class="qm-card__when">Wtorek · 19:00</span>
+            <p class="qm-card__desc">27 zł / bilet
+<span data-el="venue-line">Kraków – Nalej Se</span></p>
+            <form class="qm-card__actions" action="zapisy-dane.html" method="get">
+              <input type="hidden" name="termin" value="standardowy-2026-12-01">
+              <input type="hidden" name="miasto" value="Kraków" data-el="card-city">
+              <div class="qm-stepper" role="group" aria-label="Liczba osób">
+                <button type="button" data-step="-1" aria-label="Mniej osób">−</button>
+                <output aria-live="polite"><b>4</b><small>os.</small></output>
+                <button type="button" data-step="1" aria-label="Więcej osób">+</button>
+                <input type="hidden" name="osoby" value="4">
+              </div>
+              <button class="qm-btn" type="submit">Kup</button>
+            </form>
+          </div>
+          <div class="qm-card__foot"></div>
+        </article>
+        <!-- "Coś nowego": multi-day format, available in every city -->
+        <article class="qm-card" data-event="Coś nowego">
+          <div class="qm-card__rings" aria-hidden="true"><span class="qm-ring qm-ring--1"></span><span class="qm-ring qm-ring--2"></span><span class="qm-ring qm-ring--3"></span></div>
+          <div class="qm-card__body">
+            <h3 class="qm-card__title">Coś nowego</h3>
+            <span class="qm-card__sep" aria-hidden="true"></span>
+            <span class="qm-card__month">Grudzień</span>
+            <span class="qm-card__day">7–9</span>
+            <span class="qm-card__when">Pon – śr · 19:00</span>
+            <p class="qm-card__desc">27 zł / bilet
+<span data-el="venue-line">Kraków – Nalej Se</span></p>
+            <form class="qm-card__actions" action="zapisy-dane.html" method="get">
+              <input type="hidden" name="termin" value="cos-nowego-2026-12-07">
+              <input type="hidden" name="miasto" value="Kraków" data-el="card-city">
+              <div class="qm-stepper" role="group" aria-label="Liczba osób">
+                <button type="button" data-step="-1" aria-label="Mniej osób">−</button>
+                <output aria-live="polite"><b>4</b><small>os.</small></output>
+                <button type="button" data-step="1" aria-label="Więcej osób">+</button>
+                <input type="hidden" name="osoby" value="4">
+              </div>
+              <button class="qm-btn" type="submit">Kup</button>
+            </form>
+          </div>
+          <div class="qm-card__foot"></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer"><div class="container site-footer__slim"><span>© 2026 Quiz Masters · quizmasters.pl</span><nav aria-label="Stopka"><a href="#">Regulamin</a><a href="#">Polityka prywatności</a><a href="#">Kontakt</a></nav></div></footer>
+
+</div>
+</body>
+</html>

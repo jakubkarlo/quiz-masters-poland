@@ -1,0 +1,275 @@
+/* Miasta – styles specific to miasta.html. Builds on main.css. */
+
+.cities {
+  --c-photo-ph: #0a5a57; /* photo placeholder ground behind venue images */
+  background: var(--c-teal);
+}
+.cities__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  padding-top: 56px;
+  padding-bottom: 80px;
+}
+
+/* ── Intro ── */
+.cities__intro { display: flex; flex-direction: column; gap: 14px; max-width: 760px; }
+.cities__title {
+  font-family: var(--f-display);
+  font-stretch: var(--stretch-display);
+  font-weight: 900;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 1;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  color: var(--c-cream);
+}
+.cities__lead { font-size: 18px; line-height: 1.55; color: var(--c-cream-2); }
+
+/* ── View switch (tabs) ── */
+.view-tabs {
+  display: flex;
+  align-self: flex-start;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--c-ink);
+}
+.view-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--c-cream);
+  font-family: var(--f-display);
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  font-size: 14px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.view-tabs__tab:hover { color: var(--c-orange-hi); }
+.view-tabs__tab[aria-selected="true"] { background: var(--c-orange); color: var(--c-ink); }
+
+/*
+ * Panel visibility. The map panel is .only-desk (hidden ≤640px) and the cards
+ * panel is always visible on phones, so data-view only matters on desktop.
+ */
+@media (min-width: 641px) {
+  .cities[data-view="map"] .cities__panel--cards,
+  .cities[data-view="cards"] .cities__panel--map { display: none; }
+}
+
+/* ── Map + list ── */
+.cities__panel--map { display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch; }
+
+.city-map {
+  flex: 999 1 540px;
+  min-width: 0;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--c-ink);
+}
+/* Pins are positioned in % of this box, which keeps the SVG's aspect ratio */
+.city-map__canvas { position: relative; width: 100%; aspect-ratio: 820 / 757; }
+.city-map__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.city-pin {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  text-decoration: none;
+  /* anchor the pin's tail (bottom-right of the bubble) on the city point */
+  transform: translate(-50%, -85%);
+}
+.city-pin svg {
+  width: 32px;
+  height: 26px;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+}
+.city-pin__body { fill: var(--c-orange-hi); }
+.city-pin__label {
+  position: absolute;
+  top: 50%;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: rgba(0, 48, 47, 0.85);
+  color: var(--c-cream);
+  font-family: var(--f-display);
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.city-pin__label--r { left: 100%; margin-left: 6px; transform: translateY(-50%); }
+.city-pin__label--l { right: 100%; margin-right: 6px; transform: translateY(-50%); }
+.city-pin__label--b { top: 100%; left: 50%; margin-top: 4px; transform: translateX(-50%); }
+
+.city-pin.is-active { z-index: 3; }
+.city-pin.is-active svg { width: 46px; height: 37px; }
+.city-pin.is-active .city-pin__body { fill: var(--c-orange); }
+.city-pin.is-active .city-pin__label { font-size: 15px; background: var(--c-cream); color: var(--c-teal); }
+
+/* City coordinates on the map, in % of .city-map__canvas (from the design) */
+.city-pin--gdansk        { left: 45.2%; top: 8.8%; }
+.city-pin--szczecin      { left: 4.3%;  top: 25.3%; }
+.city-pin--poznan        { left: 28%;   top: 43.2%; }
+.city-pin--warszawa      { left: 68.7%; top: 46.3%; }
+.city-pin--lublin        { left: 84.2%; top: 63%; }
+.city-pin--katowice      { left: 48.9%; top: 79.5%; }
+.city-pin--krakow        { left: 58%;   top: 82.8%; }
+.city-pin--bielsko-biala { left: 49.1%; top: 86.7%; }
+
+.city-list { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+/* :hover repeated so the global a:hover colour does not win */
+.city-row,
+.city-row:hover {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--c-ink);
+  color: var(--c-white);
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.city-row.is-active { background: var(--c-orange); color: var(--c-ink); }
+.city-row__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.city-row__name,
+.city-row__arrow { font-family: var(--f-display); font-stretch: var(--stretch-display); font-weight: 900; font-size: 18px; }
+.city-row__venue { font-size: 14px; opacity: 0.85; }
+
+/* ── Venue cards ── */
+.venue-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+.venue-card,
+.venue-card:hover {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--c-ink);
+  color: var(--c-white);
+  text-decoration: none;
+}
+.venue-card__media {
+  position: relative;
+  display: block;
+  height: 170px;
+  background: var(--c-photo-ph);
+}
+.venue-card__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.venue-card__curve { height: auto; aspect-ratio: 1080 / 270; max-height: 56px; }
+.venue-card__body { display: flex; flex-direction: column; gap: 4px; padding: 4px 22px 22px; }
+.venue-card__city {
+  font-family: var(--f-display);
+  font-stretch: var(--stretch-display);
+  font-weight: 900;
+  font-size: 22px;
+  text-transform: uppercase;
+  color: var(--c-cream);
+}
+.venue-card__venue {
+  font-family: var(--f-display);
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--c-orange-hi);
+}
+.venue-card__desc { font-size: 14px; line-height: 1.5; color: var(--c-cream-2); }
+.venue-card__more {
+  margin-top: 8px;
+  font-family: var(--f-display);
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--c-cream);
+}
+.venue-card:hover .venue-card__more { color: var(--c-orange-hi); }
+
+/* ── "Nie ma nas w Twoim mieście?" ── */
+.wish-section { background: var(--c-ink); }
+.wish-section__inner { padding-top: 72px; padding-bottom: 88px; }
+.wish {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  padding: 36px clamp(24px, 4vw, 48px);
+  border-radius: 24px;
+  background: var(--c-orange);
+  color: var(--c-ink);
+}
+.wish__text { flex: 1 1 380px; display: flex; flex-direction: column; gap: 10px; }
+.wish__title {
+  font-family: var(--f-display);
+  font-stretch: var(--stretch-display);
+  font-weight: 900;
+  font-size: clamp(28px, 3.4vw, 42px);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.wish__lead { font-size: 17px; line-height: 1.5; font-weight: 400; }
+.wish__action { flex: 1 1 360px; max-width: 480px; }
+.wish__form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.wish__form[hidden] { display: none; }
+.wish__field {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.wish__input {
+  font: inherit;
+  font-weight: 400;
+  font-size: 16px; /* ≥16px avoids iOS zoom on focus */
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--c-cream);
+  color: var(--c-teal);
+}
+.wish__input:focus { outline: 3px solid var(--c-orange-hi); outline-offset: 1px; }
+/* Slightly tighter than .btn--md, per the design */
+.wish__submit { padding: 15px 24px; font-size: 15px; }
+.wish__done {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--c-teal);
+  color: var(--c-cream);
+  font-weight: 600;
+}
+
+/* ── Phones: centred layout, as in the design's mobile rules ── */
+@media (max-width: 640px) {
+  .cities__intro,
+  .venue-card__body,
+  .wish__text { align-items: center; text-align: center; }
+  .cities__intro .eyebrow { justify-content: center; }
+  .wish { justify-content: center; text-align: center; }
+  .wish__action { flex-basis: 100%; }
+  .wish__form { justify-content: center; }
+  .wish__input { text-align: left; }
+}

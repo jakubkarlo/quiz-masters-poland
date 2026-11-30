@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Masters – Zapisy: dane drużyny</title>
+<meta name="description" content="Podaj dane drużyny i zapisz się na wybrany termin quizu.">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/pages/zapisy.css">
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/pages/zapisy.js" defer></script>
+</head>
+<body>
+<div class="page">
+
+<!-- ═══ HEADER (shared – keep identical on every page, only aria-current changes) ═══ -->
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html">
+      <svg width="52" height="42" viewBox="24 23 75 61" aria-hidden="true"><g transform="translate(-11 -2)"><rect x="36" y="26" width="70" height="54" rx="20" fill="#ED7F34"/><rect x="93.5" y="70" width="12" height="12" rx="1.5" transform="rotate(45 99.5 76)" fill="#ED7F34"/><path d="M49 45 A6 6 0 0 1 55 39 H64.5 L71 49 L77.5 39 H87 A6 6 0 0 1 93 45 V61 A6 6 0 0 1 87 67 H55 A6 6 0 0 1 49 61 Z" fill="#044D4B"/></g></svg>
+      <span class="brand__word"><b>QUIZ</b><span>MASTERS</span></span>
+      <span class="visually-hidden">– strona główna</span>
+    </a>
+    <nav class="main-nav" aria-label="Menu główne">
+      <a href="zapisy.html">Zapisy</a>
+      <a href="miasta.html">Miasta</a>
+      <a href="ranking.html">Ranking</a>
+      <a href="o-nas.html#wspolpraca">Współpraca</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--tail btn--sm" href="zapisy.html">Zapisz drużynę</a>
+      <a class="icon-btn" href="#" aria-label="Koszyk (0)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+        <span class="icon-btn__badge" aria-hidden="true">0</span>
+      </a>
+      <a class="icon-btn" href="#" aria-label="Moje konto">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      </a>
+      <details class="m-menu">
+        <summary class="icon-btn" aria-label="Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </summary>
+        <div class="m-menu__panel">
+          <a href="zapisy.html">Zapisy</a>
+          <a href="miasta.html">Miasta</a>
+          <a href="ranking.html">Ranking</a>
+          <a href="o-nas.html#wspolpraca">Współpraca</a>
+          <div class="m-menu__extra">
+            <a class="icon-btn" href="#">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>Koszyk (0)
+            </a>
+            <a class="icon-btn" href="#">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Moje konto
+            </a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main class="zap-section">
+  <div class="zap-form-wrap">
+    <!-- Step 2 is current; zapisy.js moves aria-current to step 3 after a successful submit -->
+    <ol class="steps" aria-label="Kroki zapisu">
+      <li class="steps__item is-done"><span class="steps__dot" aria-hidden="true">✓</span><a href="zapisy.html">Wybierz termin</a></li>
+      <li aria-hidden="true">→</li>
+      <li class="steps__item" data-step="2" aria-current="step"><span class="steps__dot">2</span>Dane drużyny</li>
+      <li aria-hidden="true">→</li>
+      <li class="steps__item" data-step="3"><span class="steps__dot">3</span>Gotowe</li>
+    </ol>
+
+    <div class="zap-form-row">
+      <!-- Chosen date (demo data) -->
+      <div class="pick-card">
+        <div class="kartka">
+          <span class="kartka__top">Grudzień</span>
+          <span class="kartka__day">
+            <span class="kartka__num">1</span>
+            <span class="kartka__wd">wtorek</span>
+          </span>
+          <span class="kartka__cut" aria-hidden="true"></span>
+          <span class="kartka__info">
+            <span class="kartka__city">Kraków</span>
+            <span class="kartka__venue">Nalej Se · [GODZ.]</span>
+            <span class="kartka__tag">Standard</span>
+          </span>
+        </div>
+        <a class="link-arrow pick-card__back" href="zapisy.html">← Zmień termin</a>
+      </div>
+
+      <div class="zap-panel">
+        <!-- Confirmation – shown by zapisy.js instead of the form -->
+        <div class="zap-done" data-el="done" hidden>
+          <span class="zap-done__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00302F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+          <h1 class="zap-panel__title" tabindex="-1" data-el="done-title">Jesteście zapisani!</h1>
+          <p class="zap-done__text">Drużyna <strong data-el="done-team"></strong> gra we wtorek 1.12 w Krakowie (Nalej Se). Potwierdzenie wysłaliśmy na <span data-el="done-email"></span>.</p>
+          <div class="zap-done__actions">
+            <a class="btn btn--tail zap-done__cta" href="zapisy.html">Zapisz na kolejny termin</a>
+            <a class="zap-done__cal" href="#">Dodaj do kalendarza</a>
+          </div>
+        </div>
+
+        <!-- Presentational form: submission is intercepted in zapisy.js, nothing is sent -->
+        <form class="zap-form" data-el="form" novalidate>
+          <h1 class="zap-panel__title">Dane drużyny</h1>
+
+          <div class="zap-field">
+            <label for="team">Nazwa drużyny</label>
+            <input class="zap-field__input" id="team" name="team" type="text" maxlength="60" autocomplete="off" placeholder="np. Mądrale z trzeciego stolika" required>
+          </div>
+
+          <div class="zap-form__grid">
+            <div class="zap-field">
+              <label for="captain">Imię kapitana</label>
+              <input class="zap-field__input" id="captain" name="captain" type="text" maxlength="40" autocomplete="given-name">
+            </div>
+            <div class="zap-field">
+              <label for="phone">Telefon</label>
+              <input class="zap-field__input" id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel">
+            </div>
+          </div>
+
+          <div class="zap-field">
+            <label for="email">E-mail</label>
+            <input class="zap-field__input" id="email" name="email" type="email" maxlength="254" autocomplete="email" required>
+          </div>
+
+          <div class="zap-players">
+            <span class="zap-players__label" id="players-label">Liczba osób</span>
+            <div class="zap-players__ctrl" role="group" aria-labelledby="players-label" data-el="players">
+              <button type="button" data-step="-1" aria-label="Mniej osób">−</button>
+              <output name="players" aria-live="polite">4</output>
+              <button type="button" data-step="1" aria-label="Więcej osób">+</button>
+              <span class="zap-players__max">max [X] osób</span>
+            </div>
+          </div>
+
+          <label class="zap-consent">
+            <input type="checkbox" name="consent" id="consent" required>
+            <span>Akceptuję <a href="#">regulamin quizów</a> i <a href="#">politykę prywatności</a>.</span>
+          </label>
+
+          <p class="zap-error" role="alert" data-el="error"></p>
+
+          <button type="submit" class="btn btn--tail zap-submit">Zapisuję drużynę</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="container site-footer__slim"><span>© 2026 Quiz Masters · quizmasters.pl</span><nav aria-label="Stopka"><a href="#">Regulamin</a><a href="#">Polityka prywatności</a><a href="#">Kontakt</a></nav></div></footer>
+
+</div>
+</body>
+</html>
