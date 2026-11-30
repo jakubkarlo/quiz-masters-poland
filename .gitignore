@@ -1,0 +1,35 @@
+# ─── Sekrety i dane lokalne ───────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ─── Dev container / agenci (generowane na hoście) ───────────────────────────
+# Generowany przez initializeCommand przy każdym starcie kontenera
+.devcontainer/docker-compose.mounts.yml
+# Atrapy plików wrażliwych tworzone przez claude-docker
+.coding-agents/
+# Lokalne ustawienia Claude Code (mogą zawierać uprawnienia/ścieżki użytkownika)
+.claude/settings.local.json
+
+# ─── IDE / edytory ────────────────────────────────────────────────────────────
+# JetBrains: wspólne pliki projektu zostają, prywatne ignoruje .idea/.gitignore
+.idea/workspace.xml
+.idea/shelf/
+.vscode/
+*.swp
+*~
+*.iml
+
+# ─── System ───────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Narzędzia (gdyby doszedł build/testy) ────────────────────────────────────
+node_modules/
+npm-debug.log*
+*.log
+dist/
+.cache/
